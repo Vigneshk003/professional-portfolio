@@ -1,0 +1,58 @@
+<section class="py-20 md:py-28 bg-surface-900 relative">
+  <div
+    class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-surface-700/50 to-transparent"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2
+      class="text-3xl md:text-4xl font-extrabold text-surface-50 text-center mb-4 tracking-tight"
+    >
+      Professional Experience
+    </h2>
+    <p class="text-surface-400 text-center text-base md:text-lg max-w-2xl mx-auto mb-12">
+      Enterprise projects I've led and contributed to at Intellect Design Arena.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
+      @for (project of projects; track project.title) {
+        <div
+          class="bg-surface-800/40 border border-surface-700/50 rounded-xl p-6 hover:border-accent/30 hover:bg-surface-800/60 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300 flex flex-col"
+        >
+          <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-xl font-bold text-surface-50">{{ project.title }}</h3>
+              <p class="text-accent text-sm font-semibold mt-1">{{ project.company }}</p>
+              <p class="text-surface-400 text-xs mt-0.5">{{ project.role }}</p>
+            </div>
+            <span class="text-xs text-surface-500 bg-surface-700/50 px-3 py-1 rounded-full shrink-0">
+              {{ project.period }}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            @for (tag of project.techTags; track tag) {
+              <span
+                class="inline-block bg-accent/10 text-accent text-xs font-medium px-3 py-1 rounded-full"
+              >
+                {{ tag }}
+              </span>
+            }
+          </div>
+
+          <p class="text-surface-400 text-sm leading-relaxed mt-4 flex-grow">
+            {{ project.description }}
+          </p>
+
+          <ul class="mt-4 space-y-2">
+            @for (achievement of project.achievements; track achievement) {
+              <li class="flex items-start text-surface-400 text-sm">
+                <span class="text-accent mr-2 shrink-0 mt-0.5">▸</span>
+                <span>{{ achievement }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

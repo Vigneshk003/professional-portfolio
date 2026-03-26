@@ -1,0 +1,68 @@
+<section class="bg-surface-900 relative overflow-hidden pt-16">
+  <!-- Background ambient glow -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-[100px]"></div>
+  </div>
+
+  <div class="w-full relative z-10">
+    <!-- Mobile: stacked, Desktop: side-by-side fixed to viewport -->
+    <div class="flex flex-col md:grid md:grid-cols-2" style="min-height: calc(100vh - 64px);">
+
+      <!-- Left half: Image -->
+      <div class="relative h-[50vh] md:h-auto overflow-hidden" style="background-color: #b8b8b8;">
+        <img
+          [src]="hero.photoUrl"
+          [alt]="hero.name + ' profile photo'"
+          class="absolute inset-0 w-full h-full object-cover object-top"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Right half: Name, title, bio, buttons -->
+      <div class="flex items-center justify-center px-6 sm:px-10 lg:px-16 py-10 md:py-12">
+        <div class="max-w-lg text-center md:text-left">
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-surface-50 tracking-tight leading-tight">
+            {{ hero.name }}
+          </h1>
+          <p class="text-lg md:text-2xl text-accent font-semibold mt-3">{{ hero.title }}</p>
+          <p class="text-surface-400 text-sm md:text-lg leading-relaxed mt-4 md:mt-6">
+            {{ hero.bio }}
+          </p>
+
+          <div class="flex flex-wrap gap-4 mt-6 md:mt-8 justify-center md:justify-start">
+            <button
+              type="button"
+              class="bg-accent hover:bg-accent-dark text-surface-900 font-semibold px-8 py-3 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-accent/25 active:scale-[0.98]"
+              (click)="scrollTo('projects')"
+            >
+              View Experience
+            </button>
+            <button
+              type="button"
+              class="border-2 border-surface-600 hover:border-accent text-surface-300 hover:text-accent font-semibold px-8 py-3 rounded-lg transition-all duration-200 active:scale-[0.98]"
+              (click)="scrollTo('contact')"
+            >
+              Get in Touch
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Stats section -->
+<section class="py-14 bg-surface-950 relative">
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-surface-700/50 to-transparent"></div>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+      @for (stat of hero.stats; track stat.label) {
+        <div class="text-center">
+          <div class="text-3xl sm:text-4xl font-extrabold text-accent leading-tight">{{ stat.value }}</div>
+          <div class="text-sm text-surface-400 mt-2 font-medium">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

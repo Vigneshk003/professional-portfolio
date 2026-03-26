@@ -1,0 +1,42 @@
+<section class="py-20 md:py-28 bg-surface-950 relative">
+  <!-- Section divider gradient -->
+  <div
+    class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-surface-700/50 to-transparent"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-surface-50 mb-4 tracking-tight">
+        {{ contactHeading }}
+      </h2>
+      <p class="text-surface-400 text-base md:text-lg leading-relaxed mb-12">
+        {{ contactDescription }}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        @for (link of contactLinks; track link.label) {
+          @if (link.type === 'email') {
+            <a
+              [href]="link.url"
+              class="flex items-center justify-center gap-3 bg-surface-800/40 border border-surface-700/50 rounded-xl px-6 py-4 hover:border-accent/30 hover:bg-surface-800/60 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300 text-surface-300 hover:text-accent"
+            >
+              <span class="text-xl">{{ link.icon }}</span>
+              <span class="text-sm font-medium">{{ link.label }}</span>
+            </a>
+          } @else {
+            <a
+              [href]="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-3 bg-surface-800/40 border border-surface-700/50 rounded-xl px-6 py-4 hover:border-accent/30 hover:bg-surface-800/60 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300 text-surface-300 hover:text-accent"
+            >
+              <span class="text-xl">{{ link.icon }}</span>
+              <span class="text-sm font-medium">{{ link.label }}</span>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>
