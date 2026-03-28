@@ -1,15 +1,14 @@
 <section class="bg-surface-900 relative overflow-hidden pt-16">
   <!-- Background ambient glow -->
   <div class="absolute inset-0 pointer-events-none">
-    <div class="absolute top-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-[100px]"></div>
+    <div class="absolute top-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-[100px] float-glow"></div>
   </div>
 
   <div class="w-full relative z-10">
-    <!-- Mobile: stacked, Desktop: side-by-side fixed to viewport -->
     <div class="flex flex-col md:grid md:grid-cols-2" style="min-height: calc(100vh - 64px);">
 
       <!-- Left half: Image -->
-      <div class="relative h-[50vh] md:h-auto overflow-hidden" style="background-color: #b8b8b8;">
+      <div class="relative aspect-[4/4] sm:aspect-[4/3] md:aspect-auto md:h-auto overflow-hidden" style="background-color: #b8b8b8;">
         <img
           [src]="hero.photoUrl"
           [alt]="hero.name + ' profile photo'"
@@ -24,22 +23,23 @@
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-surface-50 tracking-tight leading-tight">
             {{ hero.name }}
           </h1>
-          <p class="text-lg md:text-2xl text-accent font-semibold mt-3">{{ hero.title }}</p>
-          <p class="text-surface-400 text-sm md:text-lg leading-relaxed mt-4 md:mt-6">
-            {{ hero.bio }}
+          <p class="text-lg md:text-2xl font-semibold mt-3 gradient-text">
+            {{ hero.title }}
           </p>
+          <p class="text-surface-300 text-sm md:text-base font-medium italic mt-2">I build full stack systems that go beyond features — designed to scale, stay fast, and last.</p>
+          <p class="text-surface-400 text-sm md:text-lg leading-relaxed mt-4 md:mt-6" [innerHTML]="hero.bio"></p>
 
           <div class="flex flex-wrap gap-4 mt-6 md:mt-8 justify-center md:justify-start">
             <button
               type="button"
-              class="bg-accent hover:bg-accent-dark text-surface-900 font-semibold px-8 py-3 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-accent/25 active:scale-[0.98]"
+              class="btn-glow bg-gradient-to-r from-accent to-purple text-surface-900 font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-accent/25 active:scale-[0.98] hover:brightness-110"
               (click)="scrollTo('projects')"
             >
               View Experience
             </button>
             <button
               type="button"
-              class="border-2 border-surface-600 hover:border-accent text-surface-300 hover:text-accent font-semibold px-8 py-3 rounded-lg transition-all duration-200 active:scale-[0.98]"
+              class="btn-glow border-2 border-surface-600 hover:border-accent text-surface-300 hover:text-accent font-semibold px-8 py-3 rounded-lg transition-all duration-300 active:scale-[0.98]"
               (click)="scrollTo('contact')"
             >
               Get in Touch
@@ -47,22 +47,79 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- Stats section -->
 <section class="py-14 bg-surface-950 relative">
-  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-surface-700/50 to-transparent"></div>
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent"></div>
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
-      @for (stat of hero.stats; track stat.label) {
-        <div class="text-center">
-          <div class="text-3xl sm:text-4xl font-extrabold text-accent leading-tight">{{ stat.value }}</div>
-          <div class="text-sm text-surface-400 mt-2 font-medium">{{ stat.label }}</div>
+
+      <!-- Years Experience -->
+      <div appScrollReveal [revealDelay]="0" revealDirection="up" class="text-center stat-card">
+        <div class="flex justify-center mb-3">
+          <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="22" width="52" height="34" rx="4" fill="#4a7ab5" stroke="#6b9bd2" stroke-width="2"/>
+            <path d="M22 22V16a4 4 0 014-4h12a4 4 0 014 4v6" stroke="#6b9bd2" stroke-width="2" fill="none"/>
+            <rect x="26" y="32" width="12" height="8" rx="2" fill="#8bbae8"/>
+          </svg>
         </div>
-      }
+        <div [appCountUp]="hero.stats[0].value" class="text-3xl sm:text-4xl font-extrabold gradient-text leading-tight"></div>
+        <div class="text-sm text-surface-400 mt-2 font-medium">{{ hero.stats[0].label }}</div>
+        <div class="text-xs text-surface-500 mt-1">{{ hero.stats[0].description }}</div>
+      </div>
+
+      <!-- APIs Developed -->
+      <div appScrollReveal [revealDelay]="100" revealDirection="up" class="text-center stat-card">
+        <div class="flex justify-center mb-3">
+          <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="14" r="6" fill="#4a7ab5" stroke="#6b9bd2" stroke-width="2"/>
+            <circle cx="14" cy="50" r="6" fill="#4a7ab5" stroke="#6b9bd2" stroke-width="2"/>
+            <circle cx="50" cy="50" r="6" fill="#4a7ab5" stroke="#6b9bd2" stroke-width="2"/>
+            <circle cx="50" cy="28" r="4" fill="#4a7ab5" stroke="#6b9bd2" stroke-width="2"/>
+            <circle cx="14" cy="28" r="4" fill="#4a7ab5" stroke="#6b9bd2" stroke-width="2"/>
+            <line x1="32" y1="20" x2="14" y2="44" stroke="#6b9bd2" stroke-width="2"/>
+            <line x1="32" y1="20" x2="50" y2="44" stroke="#6b9bd2" stroke-width="2"/>
+            <line x1="32" y1="20" x2="50" y2="28" stroke="#6b9bd2" stroke-width="2"/>
+            <line x1="32" y1="20" x2="14" y2="28" stroke="#6b9bd2" stroke-width="2"/>
+          </svg>
+        </div>
+        <div [appCountUp]="hero.stats[1].value" class="text-3xl sm:text-4xl font-extrabold gradient-text leading-tight"></div>
+        <div class="text-sm text-surface-400 mt-2 font-medium">{{ hero.stats[1].label }}</div>
+        <div class="text-xs text-surface-500 mt-1">{{ hero.stats[1].description }}</div>
+      </div>
+
+      <!-- Angular Components -->
+      <div appScrollReveal [revealDelay]="200" revealDirection="up" class="text-center stat-card">
+        <div class="flex justify-center mb-3">
+          <svg class="w-12 h-12" viewBox="0 0 256 272" xmlns="http://www.w3.org/2000/svg">
+            <path d="M.1 45.522L125.908.697l129.196 44.028-20.919 166.45-108.277 59.966-106.583-59.169L.1 45.522z" fill="#dd0031"/>
+            <path d="M255.104 44.725L125.908.697v270.444l108.277-59.866 20.919-166.55z" fill="#c3002f"/>
+            <path d="M126.107 32.274L47.714 206.693l29.285-.498 15.739-39.828h70.325l17.233 40.164 27.79.498-81.979-174.755zm.2 55.882l26.496 55.276h-49.806l23.31-55.276z" fill="#fff"/>
+          </svg>
+        </div>
+        <div [appCountUp]="hero.stats[2].value" class="text-3xl sm:text-4xl font-extrabold gradient-text leading-tight"></div>
+        <div class="text-sm text-surface-400 mt-2 font-medium">{{ hero.stats[2].label }}</div>
+        <div class="text-xs text-surface-500 mt-1">{{ hero.stats[2].description }}</div>
+      </div>
+
+      <!-- Promotions -->
+      <div appScrollReveal [revealDelay]="300" revealDirection="up" class="text-center stat-card">
+        <div class="flex justify-center mb-3">
+          <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="44" width="10" height="14" rx="2" fill="#4a7ab5"/>
+            <rect x="20" y="34" width="10" height="24" rx="2" fill="#5a8ec5"/>
+            <rect x="34" y="22" width="10" height="36" rx="2" fill="#6b9bd2"/>
+            <rect x="48" y="8" width="10" height="50" rx="2" fill="#8bbae8"/>
+          </svg>
+        </div>
+        <div [appCountUp]="hero.stats[3].value" class="text-3xl sm:text-4xl font-extrabold gradient-text leading-tight"></div>
+        <div class="text-sm text-surface-400 mt-2 font-medium">{{ hero.stats[3].label }}</div>
+        <div class="text-xs text-surface-500 mt-1">{{ hero.stats[3].description }}</div>
+      </div>
+
     </div>
   </div>
 </section>

@@ -1,29 +1,29 @@
-<section class="py-20 md:py-28 bg-surface-950 relative">
-  <!-- Section divider gradient -->
-  <div
-    class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-surface-700/50 to-transparent"
-  ></div>
+<section class="py-20 md:py-28 bg-surface-950 relative overflow-hidden">
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent"></div>
+  <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-purple/5 rounded-full blur-[120px] pointer-events-none float-glow"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2
-      class="text-3xl md:text-4xl font-extrabold text-surface-50 text-center mb-4 tracking-tight"
+      appScrollReveal revealDirection="up"
+      class="text-3xl md:text-4xl font-extrabold text-center mb-4 tracking-tight gradient-text heading-reveal"
     >
       Core Skills &amp; Technologies
     </h2>
-    <p class="text-surface-400 text-center text-base md:text-lg max-w-2xl mx-auto mb-12">
+    <p appScrollReveal [revealDelay]="100" class="text-surface-400 text-center text-base md:text-lg max-w-2xl mx-auto mb-12">
       Technologies and tools I work with to build modern, scalable applications.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      @for (category of skillCategories; track category.name) {
+      @for (category of skillCategories; track category.name; let i = $index) {
         <div
-          class="bg-surface-800/40 border border-surface-700/50 rounded-xl p-6 hover:border-accent/30 hover:bg-surface-800/60 transition-all duration-300"
+          appScrollReveal [revealDelay]="i * 100 + 200" [revealDirection]="i % 2 === 0 ? 'left' : 'right'"
+          class="bg-surface-800/40 border border-surface-700/50 rounded-xl p-6 card-hover gradient-border-hover"
         >
           <h3 class="text-lg font-semibold text-surface-200 mb-4">{{ category.name }}</h3>
           <div class="flex flex-wrap gap-2">
             @for (skill of category.skills; track skill) {
               <span
-                class="inline-block bg-surface-700/80 text-surface-300 text-sm px-4 py-2 rounded-full hover:bg-accent/15 hover:text-accent hover:border-accent/30 border border-transparent transition-all duration-200 cursor-default"
+                class="skill-tag inline-block bg-surface-700/80 text-surface-300 text-sm px-4 py-2 rounded-full hover:bg-gradient-to-r hover:from-accent/20 hover:to-purple/20 hover:text-accent hover:border-accent/30 border border-transparent cursor-default"
               >
                 {{ skill }}
               </span>

@@ -6,6 +6,8 @@ export interface NavLink {
 export interface StatCard {
   value: string;
   label: string;
+  icon: string;
+  description: string;
 }
 
 export interface HeroData {
@@ -65,13 +67,33 @@ export const PORTFOLIO_DATA: PortfolioData = {
   hero: {
     name: 'Vignesh Kumaravel',
     title: 'Full Stack Software Engineer',
-    bio: 'High-impact Full Stack Software Engineer with 3+ years of experience in Java, Spring Boot, and Angular. Specialized in developing Microservices and RESTful APIs for the banking sector, including Loan Origination Systems and Credit Card Base Products. Proven track record in Database Optimization, OAuth 2.0 security, and CI/CD automation.',
+    bio: "with 3+ years of experience building high-performance enterprise applications using Java, Spring Boot, and Angular. Specialized in microservices and REST API development within the banking domain, contributing to Loan Origination and Credit Card systems. Skilled in database optimization, OAuth 2.0 security, and CI/CD automation, with a strong focus on scalable and maintainable solutions.<p><br>I don't just build features — I design full stack architectures teams can confidently scale.",
     photoUrl: 'profile.jpeg',
     stats: [
-      { value: '3+', label: 'Years Experience' },
-      { value: '2+', label: 'Enterprise Projects' },
-      { value: '2', label: 'Promotions' },
-      { value: '7.62', label: 'GPA' },
+      {
+        value: '3+',
+        label: 'Years Experience',
+        icon: '💼',
+        description: 'Built enterprise banking applications',
+      },
+      {
+        value: '60+',
+        label: 'APIs Developed',
+        icon: '🔗',
+        description: 'High-performance REST APIs for financial systems',
+      },
+      {
+        value: '25+',
+        label: 'Angular Components',
+        icon: '🅰️',
+        description: 'Scalable, reusable UI architecture',
+      },
+      {
+        value: '2',
+        label: 'Promotions',
+        icon: '📈',
+        description: 'Recognized for performance and ownership',
+      },
     ],
   },
 
@@ -110,16 +132,17 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: 'Tools & DevOps',
       skills: [
+        'IntelliJ IDEA',
+        'VS Code',
+        'PostgreSQL',
+        'Postman',
         'Jenkins (CI/CD)',
         'Git',
-        'Maven',
-        'Postman',
         'JMeter',
         'Karma',
         'Jasmine',
         'Datadog',
         'JIRA',
-        'IntelliJ IDEA',
       ],
     },
     {
@@ -130,9 +153,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   projects: [
     {
-      title: 'LOS for Security Banking of Philippines',
+      title: 'LOS in Security Bank Philippines',
       company: 'Intellect Design Arena',
-      role: 'Consultant (Full Stack Developer)',
+      role: 'Consultant',
       period: '06/2025 - Present',
       techTags: ['Spring Boot', 'Angular 17', 'PostgreSQL', 'OAuth 2.0', 'JWT', 'Microservices'],
       description:
@@ -147,7 +170,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       title: 'Credit Cards Product Implementation',
       company: 'Intellect Design Arena',
-      role: 'Associate Consultant (Full Stack Developer)',
+      role: 'Associate Consultant',
       period: '06/2023 - 06/2025',
       techTags: ['Java', 'Angular 17', 'SCSS', 'Karma', 'Jasmine', 'JMeter', 'Jenkins'],
       description:
@@ -163,7 +186,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   contactHeading: 'Get in Touch',
   contactDescription:
-    "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out through any of the channels below.",
+    'I’m currently open to new opportunities to build scalable systems. If you’re looking for a Full Stack Engineer with experience in Angular, Spring Boot, and enterprise applications, feel free to reach out.',
 
   contactLinks: [
     {

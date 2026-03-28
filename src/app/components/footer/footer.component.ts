@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { PORTFOLIO_DATA } from '../../data/portfolio-data';
+import { ScrollService } from '../../services/scroll.service';
 
 @Component({
   selector: 'app-footer',
@@ -9,5 +10,10 @@ import { PORTFOLIO_DATA } from '../../data/portfolio-data';
 export class FooterComponent {
   currentYear = new Date().getFullYear();
   ownerName = PORTFOLIO_DATA.footer.ownerName;
-  socialLinks = PORTFOLIO_DATA.footer.socialLinks;
+
+  constructor(private scrollService: ScrollService) {}
+
+  scrollToTop(): void {
+    this.scrollService.scrollTo('home');
+  }
 }

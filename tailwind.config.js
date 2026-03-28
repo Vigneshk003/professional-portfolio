@@ -23,6 +23,11 @@ module.exports = {
           light: '#7dd3fc',
           dark: '#0284c7',
         },
+        purple: {
+          DEFAULT: '#a78bfa',
+          light: '#c4b5fd',
+          dark: '#7c3aed',
+        },
       },
       fontFamily: {
         sans: [

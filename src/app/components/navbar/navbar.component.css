@@ -1,3 +1,20 @@
+/* Navbar entrance animation */
+@keyframes navEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-entrance {
+  animation: navEntrance 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Mobile menu slide */
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -8,6 +25,20 @@
     transform: translateY(0);
   }
 }
+
 .animate-slideDown {
-  animation: slideDown 0.2s ease-out;
+  animation: slideDown 0.25s ease-out;
+}
+
+.nav-logo {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.nav-link {
+  cursor: pointer;
+  background: none;
+  border: none;
 }

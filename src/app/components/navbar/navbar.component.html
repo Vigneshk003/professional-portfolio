@@ -1,27 +1,79 @@
 <nav
-  class="fixed top-0 w-full z-50 bg-surface-900/80 backdrop-blur-md border-b border-surface-700/50 shadow-lg shadow-surface-950/20"
+  class="fixed top-0 w-full z-50 transition-all duration-500 nav-entrance"
+  [ngClass]="{
+    'bg-surface-900/40 backdrop-blur-sm': !isScrolled,
+    'bg-surface-900/90 backdrop-blur-xl shadow-2xl shadow-surface-950/40': isScrolled
+  }"
   aria-label="Main navigation"
 >
+  <!-- Scroll progress bar -->
+  <div class="absolute top-0 left-0 h-[2px] transition-all duration-150 ease-out"
+       [style.width.%]="scrollProgress"
+       style="background: linear-gradient(90deg, #38bdf8, #a78bfa, #38bdf8);"></div>
+
+  <!-- Bottom gradient border -->
+  <div class="absolute bottom-0 left-0 right-0 h-px transition-opacity duration-500"
+       [ngClass]="{ 'opacity-100': isScrolled, 'opacity-0': !isScrolled }"
+       style="background: linear-gradient(90deg, transparent, rgba(56,189,248,0.3), rgba(167,139,250,0.3), transparent);"></div>
+
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <span class="text-xl font-bold text-accent tracking-tight">VK</span>
+    <div class="flex items-center justify-between transition-all duration-500"
+         [ngClass]="{ 'h-14': isScrolled, 'h-16': !isScrolled }">
+
+      <!-- Logo -->
+      <button type="button" (click)="scrollTo('home')" class="nav-logo group relative">
+        <span class="text-xl font-extrabold tracking-tight gradient-text transition-transform duration-300 group-hover:scale-110 inline-block">
+          VK
+        </span>
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 rounded-full transition-all duration-300 group-hover:w-full"
+              style="background: linear-gradient(90deg, #38bdf8, #a78bfa);"></span>
+      </button>
 
       <!-- Desktop nav links -->
-      <div class="hidden md:flex items-center space-x-8">
+      <div class="hidden md:flex items-center space-x-1">
         @for (link of navLinks; track link.sectionId) {
           <button
             type="button"
-            class="font-medium text-sm tracking-wide transition-colors duration-300 relative py-1"
-            [class]="activeSection === link.sectionId
-              ? 'text-accent'
-              : 'text-surface-300 hover:text-accent'"
+            class="nav-link relative px-4 py-2 rounded-lg text-sm font-medium tracking-wide transition-all duration-300"
+            [ngClass]="{
+              'text-surface-50': activeSection === link.sectionId,
+              'text-surface-400 hover:text-surface-200': activeSection !== link.sectionId
+            }"
             (click)="scrollTo(link.sectionId)"
           >
-            {{ link.label }}
-            <!-- Active underline indicator -->
-            @if (activeSection === link.sectionId) {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"></span>
-            }
+
+            <!-- Active background pill -->
+            <span
+              class="absolute inset-0 rounded-lg transition-all duration-300"
+              [ngClass]="{
+                'opacity-100': activeSection === link.sectionId,
+                'opacity-0': activeSection !== link.sectionId
+              }"
+              style="background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(167,139,250,0.15));"
+            ></span>
+
+            <span class="relative z-10 flex items-center gap-2">
+              <!-- Active dot -->
+              <span
+                class="w-1.5 h-1.5 rounded-full transition-all duration-300"
+                [ngClass]="{
+                  'opacity-100 scale-100': activeSection === link.sectionId,
+                  'opacity-0 scale-0': activeSection !== link.sectionId
+                }"
+                style="background: linear-gradient(135deg, #38bdf8, #a78bfa);"
+              ></span>
+              {{ link.label }}
+            </span>
+
+            <!-- Bottom gradient line -->
+            <span
+              class="absolute bottom-0 left-2 right-2 h-[2px] rounded-full transition-all duration-300 origin-left"
+              [ngClass]="{
+                'scale-x-100 opacity-100': activeSection === link.sectionId,
+                'scale-x-0 opacity-0': activeSection !== link.sectionId
+              }"
+              style="background: linear-gradient(90deg, #38bdf8, #a78bfa);"
+            ></span>
           </button>
         }
       </div>
@@ -29,19 +81,24 @@
       <!-- Hamburger button (mobile) -->
       <button
         type="button"
-        class="md:hidden text-surface-300 hover:text-accent p-2 rounded-lg transition-colors duration-200"
+        class="md:hidden text-surface-300 hover:text-accent p-2 rounded-lg transition-all duration-300 hover:bg-surface-700/30"
         [attr.aria-expanded]="isMobileMenuOpen"
         aria-controls="mobile-menu"
         (click)="toggleMobileMenu()"
       >
         <svg
-          class="h-6 w-6"
+          class="h-6 w-6 transition-transform duration-300"
+          [ngClass]="{ 'rotate-90': isMobileMenuOpen }"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
           stroke-width="2"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          @if (isMobileMenuOpen) {
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          } @else {
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          }
         </svg>
       </button>
     </div>
@@ -51,18 +108,29 @@
   @if (isMobileMenuOpen) {
     <div
       id="mobile-menu"
-      class="md:hidden bg-surface-800/95 backdrop-blur-md border-b border-surface-700/50 animate-slideDown"
+      class="md:hidden backdrop-blur-xl border-t animate-slideDown"
+      style="background: rgba(15, 23, 42, 0.95); border-color: rgba(56,189,248,0.1);"
     >
       <div class="px-4 py-3 space-y-1">
         @for (link of navLinks; track link.sectionId) {
           <button
             type="button"
-            class="block w-full text-left font-medium text-sm tracking-wide rounded-lg px-3 py-2.5 transition-all duration-200"
-            [class]="activeSection === link.sectionId
-              ? 'text-accent bg-surface-700/30'
-              : 'text-surface-300 hover:text-accent hover:bg-surface-700/30'"
+            class="flex items-center gap-3 w-full text-left font-medium text-sm tracking-wide rounded-lg px-4 py-3 transition-all duration-300"
+            [ngClass]="{
+              'text-surface-50': activeSection === link.sectionId,
+              'text-surface-400 hover:text-surface-200 hover:bg-surface-700/30': activeSection !== link.sectionId
+            }"
+            [style.background]="activeSection === link.sectionId ? 'linear-gradient(135deg, rgba(56,189,248,0.12), rgba(167,139,250,0.12))' : ''"
             (click)="scrollTo(link.sectionId); closeMobileMenu()"
           >
+            <span
+              class="w-2 h-2 rounded-full transition-all duration-300"
+              [ngClass]="{
+                'opacity-100 scale-100': activeSection === link.sectionId,
+                'opacity-0 scale-0': activeSection !== link.sectionId
+              }"
+              style="background: linear-gradient(135deg, #38bdf8, #a78bfa);"
+            ></span>
             {{ link.label }}
           </button>
         }

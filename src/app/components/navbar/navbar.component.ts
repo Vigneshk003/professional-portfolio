@@ -1,8 +1,7 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PORTFOLIO_DATA } from '../../data/portfolio-data';
 import { ScrollService } from '../../services/scroll.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -11,27 +10,43 @@ import { Subscription } from 'rxjs';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
-export class NavbarComponent implements OnInit, OnDestroy {
+export class NavbarComponent {
   navLinks = PORTFOLIO_DATA.navLinks;
   isMobileMenuOpen = false;
   activeSection = 'home';
+  scrollProgress = 0;
+  isScrolled = false;
 
-  private sub!: Subscription;
+  private readonly sectionIds = ['home', 'skills', 'projects', 'contact'];
 
   constructor(private scrollService: ScrollService) {}
 
-  ngOnInit(): void {
-    this.sub = this.scrollService.activeSection$.subscribe(
-      (section) => (this.activeSection = section),
-    );
-  }
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    const scrollY = window.scrollY;
+    const viewportHeight = window.innerHeight;
 
-  ngOnDestroy(): void {
-    this.sub.unsubscribe();
+    this.isScrolled = scrollY > 50;
+
+    let current = 'home';
+    for (const id of this.sectionIds) {
+      const el = document.getElementById(id);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportHeight * 0.35) {
+          current = id;
+        }
+      }
+    }
+    this.activeSection = current;
+
+    const docHeight = document.documentElement.scrollHeight - viewportHeight;
+    this.scrollProgress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
   }
 
   scrollTo(sectionId: string): void {
     this.scrollService.scrollTo(sectionId);
+    this.activeSection = sectionId;
   }
 
   toggleMobileMenu(): void {

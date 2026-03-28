@@ -9,8 +9,16 @@ export class ScrollService {
   activeSection$ = new BehaviorSubject<string>('home');
 
   private isScrolling = false;
+  private scrollListenerAttached = false;
 
   constructor(private ngZone: NgZone) {
+    this.attachScrollListener();
+  }
+
+  private attachScrollListener(): void {
+    if (this.scrollListenerAttached) return;
+    this.scrollListenerAttached = true;
+
     this.ngZone.runOutsideAngular(() => {
       window.addEventListener('scroll', () => this.onScroll(), { passive: true });
     });
@@ -21,7 +29,7 @@ export class ScrollService {
     if (!el) return;
 
     this.isScrolling = true;
-    this.activeSection$.next(sectionId);
+    this.ngZone.run(() => this.activeSection$.next(sectionId));
 
     const targetY = el.getBoundingClientRect().top + window.scrollY - this.NAVBAR_HEIGHT;
     this.animateScroll(targetY, 1000, () => {
@@ -39,7 +47,6 @@ export class ScrollService {
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
 
-      // Smooth ease-in-out quart
       const ease =
         progress < 0.5
           ? 8 * progress * progress * progress * progress
@@ -60,13 +67,17 @@ export class ScrollService {
   private onScroll(): void {
     if (this.isScrolling) return;
 
-    const scrollY = window.scrollY + this.NAVBAR_HEIGHT + 100;
     let current = 'home';
+    const viewportHeight = window.innerHeight;
 
     for (const id of this.SECTION_IDS) {
       const el = document.getElementById(id);
-      if (el && el.offsetTop <= scrollY) {
-        current = id;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        // Section is active when its top crosses into the upper third of the viewport
+        if (rect.top <= viewportHeight * 0.35) {
+          current = id;
+        }
       }
     }
 
